@@ -2,6 +2,7 @@
 //
 //                         L o L i n   3 2   A c c e s s   P o i n t  
 //            SPIFFS (  S erial P eripheral I nterface F lash F ile S ystem   )
+//                              oder LittleFS (kleines Filsystem)
 //
 //                                                                      қuran feb 2026
 ***************************************************************************************/
@@ -9,7 +10,7 @@
 #include <Arduino.h>
 #include <WiFi.h>
 #include <WebServer.h>
-//#include <SPIFFS.h>
+//#include <SPIFFS.h>   ...  Derzeit auf LittleFS umgestellt... 
 #include <LittleFS.h>
 
 #define LED 5
@@ -59,6 +60,7 @@ static void redirectToRoot()
 {
   server.sendHeader("Location", "/");
   server.send(303); // See Other
+  Serial.println("redirectToRoot");
 }
 
 // --- HTTP Handler ------------------------------------------------------------
@@ -66,11 +68,14 @@ static void redirectToRoot()
 void handleRoot()
 {
   sendFile("/index.html", "text/html; charset=utf-8");
+  Serial.println("handle Root");
+
 }
 
 void handleCSS()
 {
   sendFile("/style.css", "text/css; charset=utf-8");
+  Serial.println("handle css");
 }
 
 void handleLedOn()   // wie bei dir: LOW = LED an
@@ -95,6 +100,9 @@ void handleStatus()
   int sec = (millis() / 1000) % 60;
   int min = (millis() / (1000 * 60)) % 60;
 
+  Serial.println("handle Status");
+
+
   // kleines JSON
   String json = "{";
   json += "\"led\":\"" + ledStatus + "\",";
@@ -108,6 +116,8 @@ void handleStatus()
 void handleNotFound()
 {
   server.send(404, "text/plain", "404 - Not found");
+  Serial.println("handle Not Found");
+
 }
 
 // --- Setup / Loop ------------------------------------------------------------
