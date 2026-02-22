@@ -154,8 +154,16 @@ void setup()
     Serial.println("LittleFS mounted.");
   }
 
-  // Routen
+  // Routen   
   server.on("/", HTTP_GET, handleRoot);
+
+  // oder mit Lambdafunktion:
+  // server.on("/", HTTP_GET, [](){
+  // sendFile("/index.html", "text/html; charset=utf-8");
+  // Serial.println("handle Root");
+  //                              });
+
+
   server.on("/style.css", HTTP_GET, handleCSS);
 
   // wie bei dir: /L = LED an, /H = LED aus
