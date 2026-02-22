@@ -1,0 +1,46 @@
+html {
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  
+  .wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 18px;
+  }
+  
+  h1 {
+    margin: 10px 0 18px 0;
+  }
+  
+  .panel {
+    font-size: 2.0rem;
+  }
+  
+  .time, .status {
+    margin: 10px 0;
+  }
+  
+  .btnrow {
+    margin-top: 14px;
+  }
+  
+  .btn {
+    border: none;
+    color: white;
+    padding: 16px 40px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 30px;
+    margin: 2px;
+    cursor: pointer;
+    display: inline-block;
+  }
+  
+  .buttonON  { background-color: #ff0000; }
+  .buttonOFF { background-color: #00ff00; }

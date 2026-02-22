@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:,">
+  <title>HTL St.Poelten</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>LoLin 32 AP SPIFFS</h1>
+
+    <div class="panel">
+      <p class="time">time: <span id="time">--:--</span></p>
+      <p class="status">LED-STATUS: <span id="led">---</span></p>
+
+      <div class="btnrow">
+        <a href="/L" id="btnOn"  class="btn buttonON">ein</a>
+        <a href="/H" id="btnOff" class="btn buttonOFF">aus</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function refreshStatus() {
+      try {
+        const r = await fetch('/status', { cache: 'no-store' });
+        const s = await r.json();
+
+        const mm = String(s.min).padStart(2, '0');
+        const ss = String(s.sec).padStart(2, '0');
+
+        document.getElementById('time').textContent = `${mm}:${ss}`;
+        document.getElementById('led').textContent  = s.led;
+
+        // Buttons wie in deinem Original: je nach Zustand nur den passenden zeigen
+        const on  = (s.led === "on");
+        document.getElementById('btnOn').style.display  = on ? 'none' : 'inline-block';
+        document.getElementById('btnOff').style.display = on ? 'inline-block' : 'none';
+      } catch (e) {
+        // Falls noch kein Status kommt, nichts tun
+      }
+    }
+
+    refreshStatus();
+    setInterval(refreshStatus, 1000);
+  </script>
+</body>
+</html>
