@@ -9,7 +9,8 @@
 #include <Arduino.h>
 #include <WiFi.h>
 #include <WebServer.h>
-#include <SPIFFS.h>
+//#include <SPIFFS.h>
+#include <LittleFS.h>
 
 #define LED 5
 
@@ -28,12 +29,23 @@ String ledStatus = "off";              // "on" oder "off"
 
 static void sendFile(const char* path, const char* contentType)
 {
-  if (!SPIFFS.exists(path)) {
+/*  if (!SPIFFS.exists(path)) 
+  {
     server.send(404, "text/plain", "File not found: " + String(path));
     return;
   }
 
   File f = SPIFFS.open(path, "r");
+*/
+
+  if (!LittleFS.exists(path)) 
+  {
+    server.send(404, "text/plain", "File not found: " + String(path));
+    return;
+  }
+
+  File f = LittleFS.open(path, "r");
+
   if (!f) {
     server.send(500, "text/plain", "Failed to open: " + String(path));
     return;
@@ -103,8 +115,7 @@ void handleNotFound()
 void setup()
 {
   Serial.begin(115200);
-  delay(2000); 
-
+  
   pinMode(LED, OUTPUT);
   digitalWrite(LED, HIGH); // LED aus (bei dir: on = LOW)
 
@@ -120,10 +131,17 @@ void setup()
   Serial.println(lclIP);
 
   // SPIFFS mounten
-  if (!SPIFFS.begin(true)) {
+/*  if (!SPIFFS.begin(true)) {
     Serial.println("SPIFFS mount failed!");
   } else {
     Serial.println("SPIFFS mounted.");
+  }
+*/
+  // Little FS:
+  if (!LittleFS.begin(true)) {
+     Serial.println("LittleFS mount failed!");
+  } else {
+    Serial.println("LittleFS mounted.");
   }
 
   // Routen
